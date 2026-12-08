@@ -4,7 +4,7 @@
   {{- $extraLabels := mustMergeOverwrite $componentLabel (default dict .extraLabels) -}}
   {{- $name := .name | trunc 63 | trimSuffix "-" -}}
   {{- with .value -}}
-    {{- $usePredefinedAffinity := .usePredefinedAffinity | default $.Values.usePredefinedAffinity -}}
+    {{- $usePredefinedAffinity := ternary .usePredefinedAffinity $.Values.usePredefinedAffinity (hasKey . "usePredefinedAffinity") -}}
     {{- $podSecurityContext := .podSecurityContext | default .securityContext -}}
     {{- $workloadHealthCheck := .healthCheck -}}
     {{- if (ne .serviceAccountName nil) }}
