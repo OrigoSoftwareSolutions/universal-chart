@@ -1,6 +1,6 @@
 # Origo Universal Helm Chart
 
-![Version: 1.9.998](https://img.shields.io/badge/Version-1.9.998-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square)
+![Version: 1.9.999](https://img.shields.io/badge/Version-1.9.999-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square)
 
 One Helm chart, designed for one workload per release. Define your Kubernetes resources — Deployment (or StatefulSet, DaemonSet, Job, CronJob) plus supporting resources (Service, HPA, ServiceAccount, ExternalSecret, Istio configs, and more) — in a single values file.
 
@@ -1159,7 +1159,7 @@ imagePullSecrets:
 nameOverride: ""        # Override the chart name used in resource name generation and labels
 
 usePredefinedAffinity: true
-podAffinityPreset: soft
+podAffinityPreset: ""
 podAntiAffinityPreset: soft
 nodeAffinityPreset:
   type: ""
@@ -1314,7 +1314,7 @@ Also, if this maintenance hygiene is honored, chart [Release](https://github.com
 | diagnosticMode.command | list | `["sleep"]` | Command override applied to every container. |
 | diagnosticMode.args | list | `["infinity"]` | Args override applied to every container. |
 | usePredefinedAffinity | bool | `true` | Use the chart's built-in pod affinity/anti-affinity rules. |
-| podAffinityPreset | string | `"soft"` | Pod affinity preset. Allowed values: `soft`, `hard`, or empty string to disable. |
+| podAffinityPreset | string | `""` | Pod affinity preset. Allowed values: `soft`, `hard`, or empty string to disable. Off by default: together with the anti-affinity preset it cancels out. |
 | podAntiAffinityPreset | string | `"soft"` | Pod anti-affinity preset. Allowed values: `soft`, `hard`, or empty string to disable. |
 | nodeAffinityPreset | object | `{"key":"","type":"","values":[]}` | Node affinity preset configuration. |
 | nodeAffinityPreset.type | string | `""` | Affinity type. Allowed values: `soft`, `hard`, or empty string to disable. |

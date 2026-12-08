@@ -42,7 +42,8 @@ diagnosticMode:
 usePredefinedAffinity: true
 
 # -- Pod affinity preset. Allowed values: `soft`, `hard`, or empty string to disable.
-podAffinityPreset: soft
+# Off by default: together with the anti-affinity preset it cancels out.
+podAffinityPreset: ""
 
 # -- Pod anti-affinity preset. Allowed values: `soft`, `hard`, or empty string to disable.
 podAntiAffinityPreset: soft

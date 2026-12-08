@@ -18,6 +18,27 @@ tests:
           path: spec.template.spec.containers[0].image
           value: nginx
 
+  - it: deployment defaults to soft pod anti-affinity only
+    templates:
+      - deployment.yaml
+    set:
+      deployment.image: nginx
+    asserts:
+      - notExists:
+          path: spec.template.spec.affinity.podAffinity
+      - exists:
+          path: spec.template.spec.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution
+
+  - it: deployment usePredefinedAffinity false overrides global true
+    templates:
+      - deployment.yaml
+    set:
+      deployment.image: nginx
+      deployment.usePredefinedAffinity: false
+    asserts:
+      - notExists:
+          path: spec.template.spec.affinity
+
   - it: renders deployment with custom name
     templates:
       - deployment.yaml
