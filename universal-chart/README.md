@@ -1,6 +1,6 @@
 # Origo Universal Helm Chart
 
-![Version: 1.9.999](https://img.shields.io/badge/Version-1.9.999-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square)
+![Version: 1.10.0](https://img.shields.io/badge/Version-1.10.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square)
 
 One Helm chart, designed for one workload per release. Define your Kubernetes resources — Deployment (or StatefulSet, DaemonSet, Job, CronJob) plus supporting resources (Service, HPA, ServiceAccount, ExternalSecret, Istio configs, and more) — in a single values file.
 
@@ -402,6 +402,21 @@ deployment:
 ```
 
 Init containers share the workload's `volumes:` and `containerSecurityContext:` (deep-merged with any per-container `securityContext:`, same as regular containers).
+
+`restartPolicy: Always` on an init container makes it a [native sidecar](https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/): it starts before the main containers and keeps running beside them. Give it a `startupProbe` and the main containers start only once that probe passes. `restartPolicy` is ignored on `containers:` entries.
+
+```yaml
+statefulset:
+  image: typesense/typesense:30.2
+  initContainers:
+    - name: embedding-proxy
+      image: myregistry/embedding-proxy:1.0.0
+      restartPolicy: Always
+      startupProbe:
+        httpGet:
+          path: /readyz
+          port: 8790
+```
 
 ---
 

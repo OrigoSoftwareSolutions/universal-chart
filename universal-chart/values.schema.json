@@ -723,6 +723,13 @@
             "Never"
           ]
         },
+        "restartPolicy": {
+          "type": "string",
+          "enum": [
+            "Always"
+          ],
+          "description": "Init containers only: Always makes the init container a native sidecar. Ignored on containers[] entries."
+        },
         "command": {
           "type": "array",
           "items": {

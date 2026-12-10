@@ -403,6 +403,21 @@ deployment:
 
 Init containers share the workload's `volumes:` and `containerSecurityContext:` (deep-merged with any per-container `securityContext:`, same as regular containers).
 
+`restartPolicy: Always` on an init container makes it a [native sidecar](https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/): it starts before the main containers and keeps running beside them. Give it a `startupProbe` and the main containers start only once that probe passes. `restartPolicy` is ignored on `containers:` entries.
+
+```yaml
+statefulset:
+  image: typesense/typesense:30.2
+  initContainers:
+    - name: embedding-proxy
+      image: myregistry/embedding-proxy:1.0.0
+      restartPolicy: Always
+      startupProbe:
+        httpGet:
+          path: /readyz
+          port: 8790
+```
+
 ---
 
 ## Service

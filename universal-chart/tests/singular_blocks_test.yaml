@@ -725,3 +725,42 @@ tests:
       - equal:
           path: metadata.name
           value: my-literal-store
+
+  - it: init container restartPolicy Always renders a native sidecar with its startup probe
+    templates:
+      - statefulset.yaml
+    set:
+      statefulset:
+        image: typesense/typesense:30.2
+        initContainers:
+          - name: embedding-proxy
+            image: example/proxy:1
+            restartPolicy: Always
+            startupProbe:
+              httpGet:
+                path: /readyz
+                port: 8790
+    asserts:
+      - isKind:
+          of: StatefulSet
+      - equal:
+          path: spec.template.spec.initContainers[0].restartPolicy
+          value: Always
+      - equal:
+          path: spec.template.spec.initContainers[0].startupProbe.httpGet.path
+          value: /readyz
+      - notExists:
+          path: spec.template.spec.containers[0].restartPolicy
+
+  - it: restartPolicy is not rendered on regular containers
+    templates:
+      - deployment.yaml
+    set:
+      deployment:
+        containers:
+          - name: app
+            image: nginx
+            restartPolicy: Always
+    asserts:
+      - notExists:
+          path: spec.template.spec.containers[0].restartPolicy
