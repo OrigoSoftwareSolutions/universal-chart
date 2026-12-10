@@ -32,6 +32,10 @@
       {{- end }}
     {{- end }}
   imagePullPolicy: {{ include "helpers.tplvalues.render" (dict "value" (.imagePullPolicy | default $.Values.defaultImagePullPolicy) "context" $) }}
+    {{- /* Init containers only: `Always` makes a native sidecar (starts before, and keeps running beside, the main containers). */ -}}
+    {{- if and $isInitContainer .restartPolicy }}
+  restartPolicy: {{ include "helpers.tplvalues.render" (dict "value" .restartPolicy "context" $) }}
+    {{- end }}
     {{- /* Deep-merge container securityContext: workload → container. Each tier overrides previous keys. */ -}}
     {{- $effectiveContainerSecCtx := dict -}}
     {{- with $workloadContainerSecurityContext }}{{ $effectiveContainerSecCtx = mustMergeOverwrite $effectiveContainerSecCtx (deepCopy .) }}{{ end -}}
